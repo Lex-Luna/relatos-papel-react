@@ -1,0 +1,14 @@
+// Estilos globales de Relatos de Papel.
+// Aquí irán las variables (colores, tipografías) y los estilos base.
+// El estilizado completo lo generaremos con IA en un paso posterior (requisito del enunciado).
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
