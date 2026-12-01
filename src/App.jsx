@@ -1,6 +1,7 @@
-// Componente raíz de la aplicación.
-// En los próximos pasos aquí envolveremos la app con los contextos (carrito, sesión)
-// y montaremos el router con todas las vistas.
+import AppRouter from './router/AppRouter'
+
+// Componente raíz. En el Paso 5 envolveremos el router con los contextos
+// (sesión y carrito) para que todas las vistas puedan leerlos con useContext.
 export default function App() {
-  return <h1>Relatos de Papel</h1>
+  return <AppRouter />
 }
