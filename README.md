@@ -1,16 +1,80 @@
-# React + Vite
+# Relatos de Papel 📚
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+SPA de una tienda online de libros hecha con **React**. Actividad 1 de la asignatura
+*Desarrollo Web: Full Stack* del Máster Universitario en Ingeniería de Software y Sistemas
+Informáticos (UNIR).
 
-Currently, two official plugins are available:
+> 🚧 **En desarrollo.** Este README se actualiza en cada paso.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías
 
-## React Compiler
+- [React 19](https://react.dev/) con componentes funcionales y hooks
+- [React Router 7](https://reactrouter.com/) para la navegación
+- [Vite](https://vite.dev/) como entorno de desarrollo y build
+- [Sass](https://sass-lang.com/) para los estilos
+- [Oxlint](https://oxc.rs/) como linter
+- Despliegue previsto en [Vercel](https://vercel.com/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cómo ejecutarlo
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # servidor de desarrollo en http://localhost:5173
+npm run build    # build de producción en dist/
+npm run lint     # linter
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Rutas
+
+| Ruta | Vista | Estado |
+|------|-------|--------|
+| `/` | Landing (bienvenida) | Marcador |
+| `/login` | Login (sin registro) | Marcador |
+| `/home` | Catálogo + buscador por título | ✅ Hecha |
+| `/book/:id` | Detalle del libro (único sitio para añadir al carrito) | Marcador |
+| `/checkout` | Checkout (protegida) | Marcador |
+| `/profile` | Perfil + últimos pedidos (protegida) | Marcador |
+| `*` | Página 404 | ✅ Hecha |
+
+## Estructura
+
+```
+src/
+├── components/     # Componentes reutilizables
+│   ├── BookCard/       tarjeta de un libro en el listado
+│   ├── BookCover/      portada dibujada con CSS
+│   ├── BookList/       rejilla de tarjetas
+│   ├── Header/         cabecera con navegación
+│   ├── Layout/         plantilla con Header + <Outlet />
+│   └── SearchBar/      buscador controlado
+├── context/        # Contextos (sesión y carrito) — próximamente
+├── data/           # Datos de prueba (mock) generados con IA
+├── hooks/          # Custom hooks — próximamente
+├── pages/          # Una carpeta por vista
+├── router/         # AppRouter: mapa de rutas
+└── styles/         # Estilos globales (Sass)
+docs/
+└── registro-ia.md  # Registro de uso de IA (prompts y métricas)
+```
+
+## Progreso
+
+- [x] **Paso 1** — Esqueleto del proyecto (Vite + React + Router + Sass)
+- [x] **Paso 2** — Router con las 7 vistas y Layout con Header
+- [x] **Paso 3** — Datos de prueba generados con IA y catálogo con buscador por título
+- [ ] **Paso 4** — Detalle del libro, `CartContext` y custom hook `useCart`
+- [ ] **Paso 5** — Carrito visible en catálogo y detalle
+- [ ] **Paso 6** — Login, sesión y rutas protegidas (checkout y perfil)
+- [ ] **Paso 7** — Checkout y perfil con últimos pedidos
+- [ ] **Paso 8** — Estilos generados con IA
+- [ ] **Paso 9** — Despliegue en Vercel
+
+## Uso de IA
+
+El enunciado exige usar IA para, como mínimo, los estilos y los datos de prueba.
+Cada uso queda registrado (prompt, líneas generadas, aciertos y tiempo ahorrado) en
+[`docs/registro-ia.md`](docs/registro-ia.md).
+
+## Autor
+
+Alexis Gabriel Luna Montalvo — UNIR, curso 2026-2027
