@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from '../components/Layout/Layout'
+import ProtectedRoute from '../components/ProtectedRoute/ProtectedRoute'
 import Landing from '../pages/Landing/Landing'
 import Login from '../pages/Login/Login'
 import Home from '../pages/Home/Home'
@@ -21,9 +22,12 @@ export default function AppRouter() {
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/book/:id" element={<BookPage />} />
-          {/* En el Paso 5 estas dos irán envueltas en una ruta protegida */}
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/profile" element={<Profile />} />
+
+          {/* Rutas PROTEGIDAS: ProtectedRoute comprueba la sesión antes de pintarlas */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
         </Route>
 
         {/* Cualquier otra URL */}

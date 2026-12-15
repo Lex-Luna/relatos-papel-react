@@ -67,3 +67,28 @@ body {
   &__info { display: flex; flex-direction: column; flex: 1; }
   &__qty { font-size: 0.8rem; opacity: 0.75; }
 }
+// --- Paso 6: login y perfil (provisional, el estilizado final será con IA) ---
+.login {
+  max-width: 360px;
+  margin: 3rem auto;
+
+  &__form { display: flex; flex-direction: column; gap: 0.75rem; }
+  &__form label { display: flex; flex-direction: column; gap: 0.25rem; }
+  &__error { color: #c0392b; margin: 0; }
+  &__demo ul { list-style: none; padding: 0; }
+}
+
+.profile {
+  &__header { display: flex; align-items: center; gap: 1rem; }
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+  }
+  &__data dt { font-weight: 700; margin-top: 0.5rem; }
+  &__data dd { margin: 0; }
+}

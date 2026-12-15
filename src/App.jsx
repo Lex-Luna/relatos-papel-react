@@ -1,13 +1,16 @@
 import AppRouter from './router/AppRouter'
+import { AuthProvider } from './context/AuthProvider'
 import { CartProvider } from './context/CartProvider'
 
-// Componente raíz. El CartProvider envuelve al router: así TODAS las vistas
-// (que están dentro del router) pueden leer y modificar el carrito con useCart().
-// En el Paso 6 añadiremos aquí también el contexto de sesión (AuthProvider).
+// Componente raíz. Los Providers envuelven al router: así TODAS las vistas
+// (que están dentro del router) pueden usar useAuth() y useCart().
+// El orden entre ellos da igual porque son independientes.
 export default function App() {
   return (
-    <CartProvider>
-      <AppRouter />
-    </CartProvider>
+    <AuthProvider>
+      <CartProvider>
+        <AppRouter />
+      </CartProvider>
+    </AuthProvider>
   )
 }

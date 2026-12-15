@@ -96,6 +96,33 @@ se mantiene; `/book/999` muestra el aviso.
 
 **Comprobación:** *El principito* ×2 + *Dune* ×1 → total 38,00 €; "−" → 29,50 €;
 "Vaciar" → carrito vacío y Header "🛒 0"; en la ficha de *Rayuela* también aparece el carrito.
+**Commit:** `30ae6f8`
+
+### Paso 6 — Login, sesión y rutas protegidas (15-dic-2026)
+
+**Objetivo:** iniciar sesión sin registro y proteger las vistas de checkout y perfil.
+Requisito literal del enunciado: *"Cuando se inicia sesión correctamente, se redirige a la vista de perfil."*
+
+- `data/users.js`: 3 **usuarios de prueba generados con IA** (datos ficticios: emails
+  `@example.com`, teléfonos `600 000 00X`).
+- `context/AuthContext.js` + `context/AuthProvider.jsx`: mismo patrón que el carrito.
+  Guarda `user` (o `null`), expone `login(email, password)` → `true/false`, `logout()` e
+  `isAuthenticated`. La sesión se guarda en `localStorage` **sin la contraseña**.
+- `hooks/useAuth.js`: **segundo custom hook**, acceso a la sesión desde cualquier componente.
+- `components/ProtectedRoute`: ruta "guardiana". Si hay sesión pinta la vista hija con
+  `<Outlet />`; si no, `<Navigate to="/login" replace />`.
+- `AppRouter`: `/checkout` y `/profile` cuelgan de `<Route element={<ProtectedRoute />}>`.
+- `Login`: formulario controlado (`useState` para email, contraseña y error),
+  `e.preventDefault()` para que el navegador no recargue la página, mensaje de error y
+  botones con los **usuarios de prueba** (para la demo y para quien corrija). Si ya hay sesión,
+  redirige directamente al perfil.
+- `Profile`: datos del usuario con avatar de iniciales. Los últimos 5 pedidos llegan en el Paso 7.
+- `Header`: renderizado condicional, "Hola, Lucía · Cerrar sesión" o "Iniciar sesión".
+- `App`: `AuthProvider` envuelve a `CartProvider` y al router.
+
+**Comprobación:** `/profile` sin sesión → `/login`; contraseña mala → "Email o contraseña
+incorrectos."; usuario de prueba → `/profile` con sus datos; la sesión guardada no contiene la
+contraseña; "Cerrar sesión" → `/home` y la sesión se borra (tras corregir el error 5).
 
 ---
 
@@ -107,6 +134,7 @@ se mantiene; `/book/999` muestra el aviso.
 | 2 | 4 | Aviso del linter: `react(only-export-components): Fast refresh only works when a file only exports components` | `CartContext.jsx` exportaba un componente (`CartProvider`) **y** un objeto (el contexto). El recargado en caliente de Vite solo funciona bien si un `.jsx` exporta solo componentes | Separar en `CartContext.js` (el contexto) y `CartProvider.jsx` (el componente) | No ignorar los avisos del linter: suelen explicar el problema y su arreglo |
 | 3 | 4 | Tras separar el archivo, **pantalla en blanco** en `/book/3`. En la consola: `404 (Not Found) … /src/context/CartContext.jsx` | El servidor de Vite seguía en marcha y tenía en caché el archivo antiguo `CartContext.jsx`, que ya no existía. El código era correcto (el build pasaba) | Reiniciar el servidor de desarrollo (`npm run dev -- --force`, que además vacía la caché) | Si se borra o renombra un archivo y la página se queda en blanco, mirar la consola del navegador y reiniciar `npm run dev` |
 | 4 | 4 | `git commit` falló con `error: pathspec 'no' did not match any file(s)` | Windows PowerShell 5.1 rompe los argumentos que contienen comillas dobles al pasarlos a programas externos; el mensaje llevaba `"libro no encontrado"` | Escribir el mensaje en un archivo y usar `git commit -F archivo.txt` | En PowerShell 5.1, mensajes de commit largos o con comillas → `-F` |
+| 5 | 6 | Al pulsar "Cerrar sesión" **desde el perfil**, se acababa en `/login` en vez de en `/home` (desde la tienda funcionaba bien) | React Router 7 aplica los cambios de URL dentro de `startTransition` (prioridad baja); `logout()` es una actualización normal (urgente). React pintaba primero "sin sesión" **aún en `/profile`**, y `ProtectedRoute` redirigía a `/login` antes de que llegara la navegación a `/home`. Se confirmó leyendo el código de `BrowserRouter` en `node_modules/react-router` | Hacer las dos cosas dentro del mismo `startTransition(() => { navigate('/home'); logout() })`: React las aplica juntas en un único render | El orden de las llamadas no garantiza el orden de los renders: React agrupa las actualizaciones por prioridad. Probar siempre los flujos desde las rutas protegidas |
 
 ---
 
@@ -144,6 +172,13 @@ de una tienda ficticia; no se reproduce texto de los libros.
 | Sinopsis | **Redactada por la IA** (texto propio, no copiado de editoriales ni contraportadas) |
 | Color | **Inventado**, para dibujar la portada (ver 3.2) |
 
+### 3.1 bis Usuarios de prueba
+
+`data/users.js` contiene **3 personas ficticias generadas con IA** (nombres, direcciones y
+géneros favoritos inventados). Para que no puedan coincidir con datos reales: los emails usan
+el dominio `example.com`, reservado para ejemplos por el estándar
+[RFC 2606](https://www.rfc-editor.org/rfc/rfc2606), y los teléfonos siguen el patrón `600 000 00X`.
+
 ### 3.2 Imágenes y portadas
 
 - **No se usa ninguna imagen externa.** Las portadas se generan con CSS en el componente
@@ -163,19 +198,31 @@ de una tienda ficticia; no se reproduce texto de los libros.
 | [Sass](https://sass-lang.com/) | Estilos (`.scss`) |
 | [Oxlint](https://oxc.rs/) | Linter |
 | Claude (Anthropic), mediante Claude Code | Generación de los datos de prueba y asistencia en el código, explicado paso a paso; ver [`registro-ia.md`](registro-ia.md) |
-| Repositorio propio `Lex-Luna/relatospapel-front` | Versión anterior del autor, usada solo como guía de estructura. El código de este repo se ha escrito de nuevo desde cero |
+| Repositorio propio `Lex-Luna/relatospapel-front` | Versión anterior del autor, usada como guía (ver 3.4). El código de este repo se ha escrito de nuevo desde cero |
+
+### 3.4 Comparación con la versión anterior (`relatospapel-front`)
+
+| Aspecto | Versión anterior | Esta versión | Motivo |
+|---------|------------------|--------------|--------|
+| Header en las rutas | Repetido en cada `<Route>` | Una sola vez en `Layout` + `<Outlet />` | No repetir código; rutas anidadas |
+| Carrito: dónde vive el estado | El hook `useCart` guarda el estado y el contexto lo reparte | `CartProvider` guarda el estado y `useCart` lo lee | Las dos son válidas; así `useCart` es un acceso ligero y el Provider es la única fuente de verdad |
+| Añadir al carrito | `book.amount = 1` **modificaba el objeto original** del catálogo | Se crea un objeto nuevo `{ book, quantity }` (inmutabilidad) | Mutar los datos compartidos provoca errores difíciles de ver y que React no detecte cambios |
+| Cantidades | Un libro solo se podía añadir una vez ("En el carrito") | Se puede añadir varias veces; el carrito muestra cantidades | Más realista para una tienda |
+| Login, perfil, rutas protegidas | No existían | `AuthProvider`, `useAuth`, `ProtectedRoute` | Requisitos del enunciado |
+| Moneda | `$` | `€` | Tienda en España |
+| **Se reutiliza** | `useRedirect` (landing → `/home` tras unos segundos, se cancela con clic o tecla) y el patrón del checkout (`alert` → vaciar → navegar) | Paso 7 | Ya cumplían el enunciado |
 
 ---
 
 ## 4. Componentes
 
-El enunciado pide un mínimo de **10 componentes funcionales**. Hay **16 propios**
-(9 reutilizables + 7 vistas), más `App` y `AppRouter`.
+El enunciado pide un mínimo de **10 componentes funcionales**. Hay **18 propios**
+(9 reutilizables + 2 proveedores de contexto + 7 vistas), más `App` y `AppRouter`.
 
 | Componente | Tipo | Archivo | Hooks que usa | Paso |
 |------------|------|---------|---------------|------|
 | `Layout` | Plantilla | `components/Layout/` | — (usa `<Outlet />`) | 2 |
-| `Header` | Navegación | `components/Header/` | `useCart` | 2, 4 |
+| `Header` | Navegación | `components/Header/` | `useCart`, `useAuth`, `useNavigate` | 2, 4, 6 |
 | `BookCover` | Presentacional | `components/BookCover/` | — | 3 |
 | `BookCard` | Presentacional | `components/BookCard/` | — | 3 |
 | `BookList` | Presentacional | `components/BookList/` | — | 3 |
@@ -183,14 +230,16 @@ El enunciado pide un mínimo de **10 componentes funcionales**. Hay **16 propios
 | `CartProvider` | Proveedor de contexto | `context/CartProvider.jsx` | `useState`, `useEffect` | 4 |
 | `Cart` | Con estado global | `components/Cart/` | `useCart`, `useNavigate` | 5 |
 | `CartItem` | Presentacional | `components/CartItem/` | — | 5 |
+| `AuthProvider` | Proveedor de contexto | `context/AuthProvider.jsx` | `useState`, `useEffect` | 6 |
+| `ProtectedRoute` | Guardián de rutas | `components/ProtectedRoute/` | `useAuth` | 6 |
 | `Landing` | Vista | `pages/Landing/` | — | 2 |
-| `Login` | Vista | `pages/Login/` | — (pendiente) | 2 |
+| `Login` | Vista | `pages/Login/` | `useState` ×3, `useNavigate`, `useAuth` | 2, 6 |
 | `Home` | Vista | `pages/Home/` | `useState` ×3, `useEffect` | 2, 3, 5 |
 | `BookPage` | Vista | `pages/BookPage/` | `useParams`, `useNavigate`, `useCart` | 2, 4, 5 |
 | `Checkout` | Vista | `pages/Checkout/` | — (pendiente) | 2 |
-| `Profile` | Vista | `pages/Profile/` | — (pendiente) | 2 |
+| `Profile` | Vista | `pages/Profile/` | `useAuth` | 2, 6 |
 | `NotFound` | Vista | `pages/NotFound/` | — | 2 |
-| `App` | Raíz | `App.jsx` | — | 1, 4 |
+| `App` | Raíz | `App.jsx` | — | 1, 4, 6 |
 | `AppRouter` | Router | `router/AppRouter.jsx` | — | 2 |
 
 ---
@@ -201,21 +250,24 @@ El enunciado pide **`useState`, `useEffect`, `useContext` y al menos 1 custom ho
 
 | Hook | Origen | Dónde | Para qué |
 |------|--------|-------|----------|
-| `useState` | React | `Home`, `CartProvider` | Guardar datos que, al cambiar, vuelven a pintar el componente |
-| `useEffect` | React | `Home` (con `[]`), `CartProvider` (con `[items]`) | Ejecutar código después de pintar: cargar datos una vez y guardar el carrito en `localStorage` cada vez que cambia |
-| `useContext` | React | Dentro de `useCart` | Leer el contexto del carrito |
+| `useState` | React | `Home`, `Login`, `CartProvider`, `AuthProvider` | Guardar datos que, al cambiar, vuelven a pintar el componente |
+| `useEffect` | React | `Home` (con `[]`), `CartProvider` (con `[items]`), `AuthProvider` (con `[user]`) | Ejecutar código después de pintar: cargar datos una vez y guardar el carrito y la sesión en `localStorage` cada vez que cambian |
+| `useContext` | React | Dentro de `useCart` y `useAuth` | Leer los contextos del carrito y de la sesión |
 | `useParams` | React Router | `BookPage` | Leer el `:id` de la URL |
-| `useNavigate` | React Router | `BookPage`, `Cart` | Navegar desde código ("Volver", "Ir al checkout") |
+| `useNavigate` | React Router | `BookPage`, `Cart`, `Login`, `Header` | Navegar desde código ("Volver", "Ir al checkout", tras el login, tras cerrar sesión) |
 | **`useCart`** | **Custom hook propio** | `Header`, `BookPage`, `Cart` | Acceso al carrito desde cualquier componente, con error claro si falta el Provider |
+| **`useAuth`** | **Custom hook propio** | `Header`, `Login`, `Profile`, `ProtectedRoute` | Acceso a la sesión (`user`, `login`, `logout`) desde cualquier componente |
 
-**Pendiente:** el comentario de `Landing` prevé un segundo custom hook (`useRedirect`) para
-redirigir sola a `/home` tras unos segundos.
+No es un hook pero conviene explicarlo: **`startTransition`** (React), usado en `Header` para
+que el cierre de sesión y la navegación se apliquen en el mismo render (ver error 5).
+
+**Pendiente (Paso 7):** tercer custom hook `useRedirect`, reutilizado de la versión anterior,
+para que la landing redirija sola a `/home` tras unos segundos.
 
 ---
 
 ## 6. Pendiente
 
-- [ ] **Paso 6** — Login, contexto de sesión y rutas protegidas (checkout y perfil)
 - [ ] **Paso 7** — Checkout (alert → vaciar carrito → ir a principal, en ese orden) y perfil con los últimos 5 pedidos
 - [ ] **Paso 8** — Estilos generados con IA
 - [ ] **Paso 9** — Despliegue en Vercel
