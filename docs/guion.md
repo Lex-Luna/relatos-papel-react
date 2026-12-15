@@ -130,7 +130,7 @@ contraseña; "Cerrar sesión" → `/home` y la sesión se borra (tras corregir e
 
 | # | Paso | Qué pasó (síntoma) | Causa | Solución | Lección |
 |---|------|--------------------|-------|----------|---------|
-| 1 | 3 | Repositorio equivocado: se iba a subir el código al repo de otra asignatura | Confusión entre `relatospapel-front` (versión antigua, solo de referencia), `relatos-papel-prototipo` (asignatura Plataformas) y el nuevo proyecto | Crear un repo nuevo y exclusivo: `relatos-papel-react` | Un repo por entrega, con un nombre que no se parezca a los demás |
+| 1 | 3 | Repositorio equivocado: se iba a subir el código al repo de otra asignatura | Confusión con `relatos-papel-prototipo`, el repositorio de la asignatura Plataformas, que trata el mismo proyecto transversal | Crear un repo nuevo y exclusivo: `relatos-papel-react` | Un repo por entrega, con un nombre que no se parezca a los demás |
 | 2 | 4 | Aviso del linter: `react(only-export-components): Fast refresh only works when a file only exports components` | `CartContext.jsx` exportaba un componente (`CartProvider`) **y** un objeto (el contexto). El recargado en caliente de Vite solo funciona bien si un `.jsx` exporta solo componentes | Separar en `CartContext.js` (el contexto) y `CartProvider.jsx` (el componente) | No ignorar los avisos del linter: suelen explicar el problema y su arreglo |
 | 3 | 4 | Tras separar el archivo, **pantalla en blanco** en `/book/3`. En la consola: `404 (Not Found) … /src/context/CartContext.jsx` | El servidor de Vite seguía en marcha y tenía en caché el archivo antiguo `CartContext.jsx`, que ya no existía. El código era correcto (el build pasaba) | Reiniciar el servidor de desarrollo (`npm run dev -- --force`, que además vacía la caché) | Si se borra o renombra un archivo y la página se queda en blanco, mirar la consola del navegador y reiniciar `npm run dev` |
 | 4 | 4 | `git commit` falló con `error: pathspec 'no' did not match any file(s)` | Windows PowerShell 5.1 rompe los argumentos que contienen comillas dobles al pasarlos a programas externos; el mensaje llevaba `"libro no encontrado"` | Escribir el mensaje en un archivo y usar `git commit -F archivo.txt` | En PowerShell 5.1, mensajes de commit largos o con comillas → `-F` |
@@ -198,19 +198,6 @@ el dominio `example.com`, reservado para ejemplos por el estándar
 | [Sass](https://sass-lang.com/) | Estilos (`.scss`) |
 | [Oxlint](https://oxc.rs/) | Linter |
 | Claude (Anthropic), mediante Claude Code | Generación de los datos de prueba y asistencia en el código, explicado paso a paso; ver [`registro-ia.md`](registro-ia.md) |
-| Repositorio propio `Lex-Luna/relatospapel-front` | Versión anterior del autor, usada como guía (ver 3.4). El código de este repo se ha escrito de nuevo desde cero |
-
-### 3.4 Comparación con la versión anterior (`relatospapel-front`)
-
-| Aspecto | Versión anterior | Esta versión | Motivo |
-|---------|------------------|--------------|--------|
-| Header en las rutas | Repetido en cada `<Route>` | Una sola vez en `Layout` + `<Outlet />` | No repetir código; rutas anidadas |
-| Carrito: dónde vive el estado | El hook `useCart` guarda el estado y el contexto lo reparte | `CartProvider` guarda el estado y `useCart` lo lee | Las dos son válidas; así `useCart` es un acceso ligero y el Provider es la única fuente de verdad |
-| Añadir al carrito | `book.amount = 1` **modificaba el objeto original** del catálogo | Se crea un objeto nuevo `{ book, quantity }` (inmutabilidad) | Mutar los datos compartidos provoca errores difíciles de ver y que React no detecte cambios |
-| Cantidades | Un libro solo se podía añadir una vez ("En el carrito") | Se puede añadir varias veces; el carrito muestra cantidades | Más realista para una tienda |
-| Login, perfil, rutas protegidas | No existían | `AuthProvider`, `useAuth`, `ProtectedRoute` | Requisitos del enunciado |
-| Moneda | `$` | `€` | Tienda en España |
-| **Se reutiliza** | `useRedirect` (landing → `/home` tras unos segundos, se cancela con clic o tecla) y el patrón del checkout (`alert` → vaciar → navegar) | Paso 7 | Ya cumplían el enunciado |
 
 ---
 
@@ -261,8 +248,8 @@ El enunciado pide **`useState`, `useEffect`, `useContext` y al menos 1 custom ho
 No es un hook pero conviene explicarlo: **`startTransition`** (React), usado en `Header` para
 que el cierre de sesión y la navegación se apliquen en el mismo render (ver error 5).
 
-**Pendiente (Paso 7):** tercer custom hook `useRedirect`, reutilizado de la versión anterior,
-para que la landing redirija sola a `/home` tras unos segundos.
+**Pendiente (Paso 7):** tercer custom hook `useRedirect`, para que la landing redirija sola
+a `/home` tras unos segundos.
 
 ---
 
