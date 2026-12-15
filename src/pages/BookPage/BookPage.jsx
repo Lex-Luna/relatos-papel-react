@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import BookCover from '../../components/BookCover/BookCover'
+import Cart from '../../components/Cart/Cart'
 import useCart from '../../hooks/useCart'
 import books from '../../data/books'
 
@@ -29,32 +30,35 @@ export default function BookPage() {
   const inCart = items.find((item) => item.book.id === book.id)?.quantity ?? 0
 
   return (
-    <section className="book-page">
-      {/* navigate(-1) = "atrás" del navegador, conserva la búsqueda que hubiera */}
-      <button type="button" className="book-page__back" onClick={() => navigate(-1)}>
-        ← Volver
-      </button>
+    <div className="with-cart">
+      <section className="book-page">
+        {/* navigate(-1) = "atrás" del navegador, conserva la búsqueda que hubiera */}
+        <button type="button" className="book-page__back" onClick={() => navigate(-1)}>
+          ← Volver
+        </button>
 
-      <div className="book-page__content">
-        <BookCover book={book} size="large" />
+        <div className="book-page__content">
+          <BookCover book={book} size="large" />
 
-        <div className="book-page__info">
-          <h2>{book.title}</h2>
-          <p className="book-page__author">{book.author}</p>
-          <ul className="book-page__meta">
-            <li>Año: {book.year}</li>
-            <li>Género: {book.genre}</li>
-            <li>Páginas: {book.pages}</li>
-          </ul>
-          <p className="book-page__synopsis">{book.synopsis}</p>
-          <p className="book-page__price">{book.price.toFixed(2)} €</p>
+          <div className="book-page__info">
+            <h2>{book.title}</h2>
+            <p className="book-page__author">{book.author}</p>
+            <ul className="book-page__meta">
+              <li>Año: {book.year}</li>
+              <li>Género: {book.genre}</li>
+              <li>Páginas: {book.pages}</li>
+            </ul>
+            <p className="book-page__synopsis">{book.synopsis}</p>
+            <p className="book-page__price">{book.price.toFixed(2)} €</p>
 
-          <button type="button" className="book-page__add" onClick={() => addToCart(book)}>
-            Añadir al carrito
-          </button>
-          {inCart > 0 && <p className="book-page__in-cart">Tienes {inCart} en el carrito.</p>}
+            <button type="button" className="book-page__add" onClick={() => addToCart(book)}>
+              Añadir al carrito
+            </button>
+            {inCart > 0 && <p className="book-page__in-cart">Tienes {inCart} en el carrito.</p>}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <Cart />
+    </div>
   )
 }

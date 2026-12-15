@@ -44,6 +44,8 @@ src/
 │   ├── BookCard/       tarjeta de un libro en el listado
 │   ├── BookCover/      portada dibujada con CSS
 │   ├── BookList/       rejilla de tarjetas
+│   ├── Cart/           carrito lateral (catálogo y detalle)
+│   ├── CartItem/       una línea del carrito
 │   ├── Header/         cabecera con navegación
 │   ├── Layout/         plantilla con Header + <Outlet />
 │   └── SearchBar/      buscador controlado
@@ -57,6 +59,7 @@ src/
 ├── router/         # AppRouter: mapa de rutas
 └── styles/         # Estilos globales (Sass)
 docs/
+├── guion.md        # Diario de desarrollo: pasos, errores, fuentes, componentes y hooks
 └── registro-ia.md  # Registro de uso de IA (prompts y métricas)
 ```
 
@@ -66,7 +69,7 @@ docs/
 - [x] **Paso 2** — Router con las 7 vistas y Layout con Header
 - [x] **Paso 3** — Datos de prueba generados con IA y catálogo con buscador por título
 - [x] **Paso 4** — Detalle del libro, `CartContext` y custom hook `useCart`
-- [ ] **Paso 5** — Carrito visible en catálogo y detalle
+- [x] **Paso 5** — Carrito visible en catálogo y detalle
 - [ ] **Paso 6** — Login, sesión y rutas protegidas (checkout y perfil)
 - [ ] **Paso 7** — Checkout y perfil con últimos pedidos
 - [ ] **Paso 8** — Estilos generados con IA

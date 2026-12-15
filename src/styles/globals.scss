@@ -39,3 +39,31 @@ body {
   &__author { font-size: 0.8rem; opacity: 0.85; }
   &--large { width: 240px; }
 }
+// Vistas con carrito lateral: contenido a la izquierda, carrito a la derecha.
+.with-cart {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.cart {
+  position: sticky;
+  top: 1rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  &__list { list-style: none; padding: 0; margin: 0; }
+  &__actions { display: flex; gap: 0.5rem; }
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+
+  &__info { display: flex; flex-direction: column; flex: 1; }
+  &__qty { font-size: 0.8rem; opacity: 0.75; }
+}

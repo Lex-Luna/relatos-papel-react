@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import BookList from '../../components/BookList/BookList'
+import Cart from '../../components/Cart/Cart'
 import booksData from '../../data/books'
 
 // Vista principal: lista de libros + buscador por título.
@@ -30,10 +31,13 @@ export default function Home() {
   )
 
   return (
-    <section className="home">
-      <h2>Catálogo</h2>
-      <SearchBar value={query} onChange={setQuery} />
-      {loading ? <p>Cargando libros…</p> : <BookList books={filtered} />}
-    </section>
+    <div className="with-cart">
+      <section className="home">
+        <h2>Catálogo</h2>
+        <SearchBar value={query} onChange={setQuery} />
+        {loading ? <p>Cargando libros…</p> : <BookList books={filtered} />}
+      </section>
+      <Cart />
+    </div>
   )
 }
