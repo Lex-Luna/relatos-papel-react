@@ -12,3 +12,30 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+// --- Mínimo provisional (Paso 3) para que el catálogo se vea en rejilla. ---
+// Se sustituirá por el estilizado generado con IA.
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.book-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  padding: 0.75rem;
+  color: #fff;
+  border-radius: 4px;
+
+  &__title { font-weight: 700; }
+  &__author { font-size: 0.8rem; opacity: 0.85; }
+  &--large { width: 240px; }
+}
