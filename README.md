@@ -31,7 +31,7 @@ npm run lint     # linter
 | `/` | Landing (bienvenida) | Marcador |
 | `/login` | Login (sin registro) | Marcador |
 | `/home` | Catálogo + buscador por título | ✅ Hecha |
-| `/book/:id` | Detalle del libro (único sitio para añadir al carrito) | Marcador |
+| `/book/:id` | Detalle del libro (único sitio para añadir al carrito) | ✅ Hecha |
 | `/checkout` | Checkout (protegida) | Marcador |
 | `/profile` | Perfil + últimos pedidos (protegida) | Marcador |
 | `*` | Página 404 | ✅ Hecha |
@@ -47,9 +47,12 @@ src/
 │   ├── Header/         cabecera con navegación
 │   ├── Layout/         plantilla con Header + <Outlet />
 │   └── SearchBar/      buscador controlado
-├── context/        # Contextos (sesión y carrito) — próximamente
+├── context/        # Estado global compartido
+│   ├── CartContext.js  el contexto del carrito
+│   └── CartProvider.jsx estado + funciones (añadir, quitar, vaciar), persistido en localStorage
 ├── data/           # Datos de prueba (mock) generados con IA
-├── hooks/          # Custom hooks — próximamente
+├── hooks/          # Custom hooks
+│   └── useCart.js      acceso al carrito desde cualquier componente
 ├── pages/          # Una carpeta por vista
 ├── router/         # AppRouter: mapa de rutas
 └── styles/         # Estilos globales (Sass)
@@ -62,7 +65,7 @@ docs/
 - [x] **Paso 1** — Esqueleto del proyecto (Vite + React + Router + Sass)
 - [x] **Paso 2** — Router con las 7 vistas y Layout con Header
 - [x] **Paso 3** — Datos de prueba generados con IA y catálogo con buscador por título
-- [ ] **Paso 4** — Detalle del libro, `CartContext` y custom hook `useCart`
+- [x] **Paso 4** — Detalle del libro, `CartContext` y custom hook `useCart`
 - [ ] **Paso 5** — Carrito visible en catálogo y detalle
 - [ ] **Paso 6** — Login, sesión y rutas protegidas (checkout y perfil)
 - [ ] **Paso 7** — Checkout y perfil con últimos pedidos
